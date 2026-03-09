@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Manager</title>
+
+<script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+body{
+font-family:Arial;
+text-align:center;
+margin-top:40px;
+}
+
+input{
+margin:8px;
+padding:8px;
+}
+
+button{
+padding:8px 15px;
+background:#007bff;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+table{
+margin:auto;
+margin-top:20px;
+border-collapse:collapse;
+width:60%;
+}
+
+table, th, td{
+border:1px solid #ddd;
+}
+
+th, td{
+padding:10px;
+}
+</style>
+
+</head>
+
+<body>
+
+<h2>Student Manager</h2>
+
+<div id="root"></div>
+
+<script type="text/babel">
+
+function StudentManager(){
+
+const [students,setStudents] = React.useState([
+{id:1,name:"Rahul",course:"AI"},
+{id:2,name:"Sneha",course:"Data Science"},
+{id:3,name:"Arjun",course:"Cyber Security"},
+{id:4,name:"Meena",course:"Cloud"},
+{id:5,name:"Kiran",course:"Web Dev"}
+]);
+
+const [newStudent,setNewStudent] = React.useState({
+id:"",
+name:"",
+course:""
+});
+
+const handleChange = (e)=>{
+setNewStudent({
+...newStudent,
+[e.target.name]:e.target.value
+})
+}
+
+const addStudent = ()=>{
+if(newStudent.id && newStudent.name && newStudent.course){
+setStudents([...students,newStudent])
+setNewStudent({id:"",name:"",course:""})
+}
+}
+
+const deleteStudent = (id)=>{
+setStudents(students.filter(s=>s.id!=id))
+}
+
+return(
+
+<div>
+
+<input name="id" placeholder="ID" value={newStudent.id} onChange={handleChange}/>
+<input name="name" placeholder="Name" value={newStudent.name} onChange={handleChange}/>
+<input name="course" placeholder="Course" value={newStudent.course} onChange={handleChange}/>
+
+<button onClick={addStudent}>Add Student</button>
+
+{students.length===0 ? (
+<p>No students available</p>
+):(
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Course</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody>
+{students.map(s=>(
+<tr key={s.id}>
+<td>{s.id}</td>
+<td>{s.name}</td>
+<td>{s.course}</td>
+<td>
+<button onClick={()=>deleteStudent(s.id)}>Delete</button>
+</td>
+</tr>
+))}
+</tbody>
+
+</table>
+)}
+
+</div>
+)
+}
+
+ReactDOM.createRoot(document.getElementById("root")).render(<StudentManager/>)
+
+</script>
+
+</body>
+</html>
